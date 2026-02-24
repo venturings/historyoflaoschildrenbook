@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Story of Laos — A Children's History</title>
+<link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Gaegu:wght@400;700&family=Patrick+Hand&family=Noto+Serif+Lao:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #D4A843;
+  --deep-green: #2A5A3B;
+  --sky: #87CEEB;
+  --earth: #8B6F47;
+  --cream: #FFF8EE;
+  --page-shadow: rgba(40,25,10,0.18);
+  --text: #3B2F20;
+  --mekong: #3D8A9C;
+  --sunset: #E8734A;
+  --lotus: #D4637A;
+  --night: #1A2744;
+  --parchment: #F5E8D0;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Patrick Hand', cursive;
+  background: #2C1810;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Book container */
+.book-wrapper {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  max-width: 1000px;
+  max-height: 720px;
+  perspective: 1800px;
+}
+
+.book {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Page styles */
+.page {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.page.active {
+  display: flex;
+  animation: pageIn 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes pageIn {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Page layout */
+.page-content {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.illustration {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.text-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px 44px;
+  position: relative;
+  background: var(--cream);
+  overflow-y: auto;
+}
+
+.text-panel::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, transparent, var(--gold), transparent);
+}
+
+.page-number {
+  position: absolute;
+  bottom: 16px;
+  right: 24px;
+  font-family: 'Gaegu', cursive;
+  font-size: 0.85rem;
+  color: var(--earth);
+  opacity: 0.5;
+}
+
+.chapter-label {
+  font-family: 'Gaegu', cursive;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.page-title {
+  font-family: 'Bree Serif', serif;
+  font-size: 1.65rem;
+  color: var(--text);
+  line-height: 1.25;
+  margin-bottom: 16px;
+}
+
+.page-body {
+  font-size: 1.12rem;
+  line-height: 1.75;
+  color: #4A3B2A;
+}
+
+.page-body .lao-word {
+  font-family: 'Noto Serif Lao', serif;
+  color: var(--deep-green);
+  font-weight: 700;
+}
+
+.page-body em {
+  color: var(--sunset);
+  font-style: normal;
+  font-weight: 700;
+}
+
+.fun-fact {
+  margin-top: 18px;
+  padding: 12px 16px;
+  background: rgba(212,168,67,0.1);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.95rem;
+  color: var(--earth);
+}
+
+.fun-fact strong {
+  color: var(--gold);
+}
+
+/* Cover page */
+.cover-page {
+  background: linear-gradient(135deg, #1a3a2a 0%, #2a5a3b 40%, #1a4a32 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  position: relative;
+}
+
+.cover-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 30% 60%, rgba(212,168,67,0.15) 0%, transparent 50%),
+    radial-gradient(circle at 70% 30%, rgba(135,206,235,0.08) 0%, transparent 40%);
+}
+
+.cover-page::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M40 0L80 40L40 80L0 40Z' fill='none' stroke='%23D4A843' stroke-width='0.4' opacity='0.12'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.cover-content {
+  position: relative;
+  z-index: 2;
+}
+
+.cover-lotus {
+  width: 100px;
+  margin-bottom: 20px;
+  filter: drop-shadow(0 4px 12px rgba(212,168,67,0.4));
+}
+
+.cover-title {
+  font-family: 'Bree Serif', serif;
+  font-size: 3.2rem;
+  line-height: 1.15;
+  text-shadow: 0 3px 20px rgba(0,0,0,0.3);
+  margin-bottom: 8px;
+}
+
+.cover-subtitle {
+  font-family: 'Patrick Hand', cursive;
+  font-size: 1.3rem;
+  opacity: 0.8;
+  margin-bottom: 6px;
+}
+
+.cover-lao {
+  font-family: 'Noto Serif Lao', serif;
+  font-size: 1.5rem;
+  color: var(--gold);
+  margin-bottom: 36px;
+}
+
+.cover-credit {
+  font-size: 0.85rem;
+  opacity: 0.5;
+  margin-top: 8px;
+}
+
+.start-btn {
+  padding: 14px 40px;
+  background: var(--gold);
+  color: #2A3A1A;
+  border: none;
+  border-radius: 100px;
+  font-family: 'Bree Serif', serif;
+  font-size: 1.15rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 20px rgba(212,168,67,0.4);
+}
+
+.start-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(212,168,67,0.5);
+}
+
+/* Navigation */
+.nav-bar {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 56px;
+  background: rgba(255,248,238,0.95);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  border-top: 1px solid rgba(212,168,67,0.2);
+  z-index: 10;
+}
+
+.nav-bar.hidden { display: none; }
+
+.nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 20px;
+  border: 2px solid var(--gold);
+  border-radius: 100px;
+  background: transparent;
+  font-family: 'Patrick Hand', cursive;
+  font-size: 1rem;
+  color: var(--earth);
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+.nav-btn:hover {
+  background: var(--gold);
+  color: white;
+}
+
+.nav-btn:disabled {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.nav-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.nav-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(139,111,71,0.2);
+  transition: all 0.3s;
+  cursor: pointer;
+  border: none;
+}
+
+.nav-dot.active {
+  background: var(--gold);
+  transform: scale(1.3);
+}
+
+/* Ending page */
+.ending-page {
+  background: linear-gradient(135deg, var(--cream), var(--parchment));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 48px;
+}
+
+.ending-page h2 {
+  font-family: 'Bree Serif', serif;
+  font-size: 2.2rem;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+.ending-page p {
+  font-size: 1.15rem;
+  color: var(--earth);
+  line-height: 1.7;
+  max-width: 500px;
+  margin-bottom: 10px;
+}
+
+/* SVG illustration styles */
+.illustration svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Staggered text animation */
+.text-panel .chapter-label { animation: fadeUp 0.5s ease 0.2s both; }
+.text-panel .page-title { animation: fadeUp 0.5s ease 0.35s both; }
+.text-panel .page-body { animation: fadeUp 0.5s ease 0.5s both; }
+.text-panel .fun-fact { animation: fadeUp 0.5s ease 0.65s both; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .page-content {
+    flex-direction: column;
+  }
+  .illustration {
+    flex: 0 0 45%;
+  }
+  .text-panel {
+    padding: 20px 24px 60px;
+  }
+  .text-panel::before { display: none; }
+  .page-title { font-size: 1.35rem; }
+  .page-body { font-size: 1rem; }
+  .cover-title { font-size: 2.2rem; }
+  .nav-bar { height: 50px; }
+}
+
+@media (max-width: 480px) {
+  .illustration { flex: 0 0 38%; }
+  .text-panel { padding: 16px 18px 56px; }
+  .page-title { font-size: 1.2rem; }
+  .page-body { font-size: 0.95rem; line-height: 1.6; }
+  .cover-title { font-size: 1.8rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="book-wrapper">
+<div class="book" id="book">
+
+<!-- ====== COVER ====== -->
+<div class="page active" id="page-0">
+  <div class="cover-page">
+    <div class="cover-content">
+      <svg class="cover-lotus" viewBox="0 0 120 100">
+        <defs>
+          <linearGradient id="lotusG" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stop-color="#D4637A"/>
+            <stop offset="100%" stop-color="#F0A0B0"/>
+          </linearGradient>
+        </defs>
+        <!-- Lotus petals -->
+        <ellipse cx="60" cy="55" rx="14" ry="38" fill="url(#lotusG)" opacity="0.6" transform="rotate(-30 60 55)"/>
+        <ellipse cx="60" cy="55" rx="14" ry="38" fill="url(#lotusG)" opacity="0.6" transform="rotate(30 60 55)"/>
+        <ellipse cx="60" cy="55" rx="14" ry="38" fill="url(#lotusG)" opacity="0.7" transform="rotate(-15 60 55)"/>
+        <ellipse cx="60" cy="55" rx="14" ry="38" fill="url(#lotusG)" opacity="0.7" transform="rotate(15 60 55)"/>
+        <ellipse cx="60" cy="55" rx="12" ry="35" fill="url(#lotusG)" opacity="0.9"/>
+        <!-- Center -->
+        <circle cx="60" cy="42" r="6" fill="#D4A843"/>
+        <circle cx="60" cy="42" r="3" fill="#F5E8D0"/>
+        <!-- Water -->
+        <ellipse cx="60" cy="88" rx="45" ry="6" fill="#3D8A9C" opacity="0.3"/>
+      </svg>
+      <div class="cover-lao">ປະຫວັດສາດລາວ</div>
+      <h1 class="cover-title">The Story of Laos</h1>
+      <div class="cover-subtitle">A Children's History</div>
+      <div class="cover-credit">Inspired by Martin Stuart-Fox's <em>A History of Laos</em> (1997)</div>
+      <br>
+      <button class="start-btn" onclick="goToPage(1)">Open the Book ✦</button>
+    </div>
+  </div>
+</div>
+
+<!-- ====== PAGE 1: The Land of Laos ====== -->
+<div class="page" id="page-1">
+  <div class="page-content">
+    <div class="illustration">
+      <svg viewBox="0 0 500 660" xmlns="http://www.w3.org/2000/svg">
+        <!-- Sky gradient -->
+        <defs>
+          <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#87CEEB"/>
+            <stop offset="60%" stop-color="#C5E8F7"/>
+            <stop offset="100%" stop-color="#E8F4D8"/>
+          </linearGradient>
+          <linearGradient id="mtn1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3A6B4A"/>
+            <stop offset="100%" stop-color="#2A5A3B"/>
+          </linearGradient>
+          <linearGradient id="mtn2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#5A9B6A"/>
+            <stop offset="100%" stop-color="#3A7B4A"/>
+          </linearGradient>
+          <linearGradient id="river1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3D8A9C"/>
+            <stop offset="100%" stop-color="#2D6A7C"/>
+          </linearGradient>
+        </defs>
+        <rect width="500" height="660" fill="url(#sky1)"/>
+        <!-- Clouds -->
+        <ellipse cx="100" cy="80" rx="60" ry="22" fill="white" opacity="0.7"/>
+        <ellipse cx="130" cy="75" rx="40" ry="18" fill="white" opacity="0.8"/>
+        <ellipse cx="380" cy="110" rx="50" ry="18" fill="white" opacity="0.6"/>
+        <!-- Sun -->
+        <circle cx="420" cy="60" r="35" fill="#F5D060" opacity="0.9"/>
+        <circle cx="420" cy="60" r="25" fill="#FFE87C"/>
+        <!-- Far mountains -->
+        <polygon points="0,350 80,200 160,310 250,180 340,280 420,220 500,300 500,420 0,420" fill="url(#mtn1)" opacity="0.5"/>
+        <!-- Near mountains -->
+        <polygon points="0,380 60,270 130,340 200,250 300,310 370,260 450,320 500,290 500,440 0,440" fill="url(#mtn2)" opacity="0.7"/>
+        <!-- Rice paddies -->
+        <rect x="0" y="420" width="500" height="100" fill="#7CB868" opacity="0.6"/>
+        <path d="M0,440 Q125,430 250,445 Q375,460 500,435 V440 Q375,465 250,450 Q125,435 0,445Z" fill="#6AA858" opacity="0.5"/>
+        <path d="M0,460 Q125,450 250,465 Q375,480 500,455 V460 Q375,485 250,470 Q125,455 0,470Z" fill="#5A9848" opacity="0.4"/>
+        <!-- Mekong River -->
+        <path d="M180,420 Q200,460 190,500 Q185,540 200,580 Q210,620 195,660" stroke="url(#river1)" stroke-width="40" fill="none" stroke-linecap="round" opacity="0.8"/>
+        <path d="M180,420 Q200,460 190,500 Q185,540 200,580 Q210,620 195,660" stroke="#5AAABB" stroke-width="20" fill="none" stroke-linecap="round" opacity="0.3"/>
+        <!-- Small stilt houses -->
+        <g transform="translate(60,470)">
+          <rect x="0" y="-20" width="30" height="20" fill="#C4956A" rx="1"/>
+          <polygon points="-4,-20 15,-34 34,-20" fill="#8B4513"/>
+          <rect x="2" y="0" width="3" height="14" fill="#8B6F47"/>
+          <rect x="25" y="0" width="3" height="14" fill="#8B6F47"/>
+        </g>
+        <g transform="translate(340,480)">
+          <rect x="0" y="-20" width="35" height="20" fill="#C4956A" rx="1"/>
+          <polygon points="-4,-20 17,-36 39,-20" fill="#8B4513"/>
+          <rect x="3" y="0" width="3" height="14" fill="#8B6F47"/>
+          <rect x="29" y="0" width="3" height="14" fill="#8B6F47"/>
+        </g>
+        <!-- Trees -->
+        <g transform="translate(90,385)">
+          <rect x="8" y="0" width="5" height="20" fill="#6B4C3B"/>
+          <ellipse cx="10" cy="-5" rx="16" ry="20" fill="#3A8B5C"/>
+        </g>
+        <g transform="translate(400,375)">
+          <rect x="8" y="0" width="5" height="22" fill="#6B4C3B"/>
+          <ellipse cx="10" cy="-5" rx="18" ry="22" fill="#2D7A4A"/>
+        </g>
+        <g transform="translate(290,400)">
+          <rect x="6" y="0" width="4" height="16" fill="#6B4C3B"/>
+          <ellipse cx="8" cy="-4" rx="14" ry="16" fill="#4A9B5C"/>
+        </g>
+        <!-- Flying birds -->
+        <path d="M140,140 Q146,133 152,140" stroke="#3B2F20" stroke-width="1.5" fill="none"/>
+        <path d="M160,130 Q166,123 172,130" stroke="#3B2F20" stroke-width="1.5" fill="none"/>
+        <path d="M130,150 Q135,144 140,150" stroke="#3B2F20" stroke-width="1.2" fill="none"/>
+        <!-- Buffalo in field -->
+        <g transform="translate(310,500)">
+          <ellipse cx="0" cy="0" rx="18" ry="10" fill="#4A3B2A"/>
+          <ellipse cx="-16" cy="-6" rx="7" ry="6" fill="#4A3B2A"/>
+          <path d="M-23,-10 Q-26,-16 -22,-16" stroke="#5A4A3A" stroke-width="2" fill="none"/>
+          <path d="M-18,-10 Q-15,-16 -11,-15" stroke="#5A4A3A" stroke-width="2" fill="none"/>
+          <rect x="-12" y="8" width="3" height="8" fill="#3A2B1A"/>
+          <rect x="8" y="8" width="3" height="8" fill="#3A2B1A"/>
+        </g>
+      </svg>
+    </div>
+    <div class="text-panel">
+      <div class="chapter-label">Chapter One</div>
+      <h2 class="page-title">A Beautiful Land Between Mountains and Rivers</h2>
+      <div class="page-body">
+        <p>Tucked between tall misty mountains in Southeast Asia lies a magical land called <em>Laos</em>.</p>
+        <p style="margin-top:12px">A great river called the <em>Mekong</em> flows through it like a long, winding dragon. Green rice paddies stretch across the valleys, and water buffalo wade through muddy fields.</p>
+        <p style="margin-top:12px">Many different peoples have lived here for thousands and thousands of years — in the mountains, on the hillsides, and along the river valleys.</p>
+        <div class="fun-fact"><strong>Did you know?</strong> The Mekong River is one of the longest rivers in the world — about 4,350 km! That's like driving from New York to Los Angeles and then some.</div>
+      </div>
+      <div class="page-number">1</div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== PAGE 2: The Legend of Khun Borom ====== -->
+<div class="page" id="page-2">
+  <div class="page-content">
+    <div class="illustration">
+      <svg viewBox="0 0 500 660" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="magicSky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1A2744"/>
+            <stop offset="40%" stop-color="#2D4466"/>
+            <stop offset="100%" stop-color="#4A6A5A"/>
+          </linearGradient>
+          <radialGradient id="glow1" cx="50%" cy="40%">
+            <stop offset="0%" stop-color="#F5D060" stop-opacity="0.3"/>
+            <stop offset="100%" stop-color="#F5D060" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="500" height="660" fill="url(#magicSky)"/>
+        <rect width="500" height="660" fill="url(#glow1)"/>
+        <!-- Stars -->
+        <circle cx="80" cy="50" r="1.5" fill="white" opacity="0.8"/>
+        <circle cx="200" cy="30" r="1" fill="white" opacity="0.6"/>
+        <circle cx="320" cy="60" r="1.5" fill="white" opacity="0.7"/>
+        <circle cx="420" cy="40" r="1" fill="white" opacity="0.5"/>
+        <circle cx="150" cy="90" r="1" fill="white" opacity="0.6"/>
+        <circle cx="450" cy="100" r="1.5" fill="white" opacity="0.7"/>
+        <circle cx="50" cy="120" r="1" fill="white" opacity="0.5"/>
+        <circle cx="380" cy="130" r="1" fill="white" opacity="0.6"/>
+        <!-- Giant vine reaching to sky -->
+        <path d="M250,650 Q240,550 260,480 Q280,400 255,320 Q230,240 260,160 Q280,100 250,30" stroke="#3A6B2A" stroke-width="18" fill="none" stroke-linecap="round"/>
+        <path d="M250,650 Q240,550 260,480 Q280,400 255,320 Q230,240 260,160 Q280,100 250,30" stroke="#4A8B3A" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <!-- Vine leaves -->
+        <ellipse cx="230" cy="200" rx="30" ry="15" fill="#3A7B3A" opacity="0.8" transform="rotate(-20 230 200)"/>
+        <ellipse cx="280" cy="300" rx="28" ry="14" fill="#3A7B3A" opacity="0.8" transform="rotate(25 280 300)"/>
+        <ellipse cx="235" cy="420" rx="32" ry="14" fill="#3A7B3A" opacity="0.7" transform="rotate(-15 235 420)"/>
+        <ellipse cx="285" cy="150" rx="25" ry="12" fill="#4A8B4A" opacity="0.7" transform="rotate(30 285 150)"/>
+        <!-- Giant gourd 1 -->
+        <ellipse cx="170" cy="380" rx="55" ry="65" fill="#C4956A"/>
+        <ellipse cx="170" cy="380" rx="50" ry="60" fill="#D4A56A"/>
+        <ellipse cx="170" cy="365" rx="30" ry="20" fill="#E4B57A" opacity="0.4"/>
+        <path d="M170,315 Q168,300 175,290" stroke="#3A6B2A" stroke-width="5" fill="none"/>
+        <!-- Giant gourd 2 -->
+        <ellipse cx="340" cy="400" rx="50" ry="58" fill="#C4956A"/>
+        <ellipse cx="340" cy="400" rx="45" ry="53" fill="#D4A56A"/>
+        <ellipse cx="340" cy="387" rx="26" ry="18" fill="#E4B57A" opacity="0.4"/>
+        <path d="M340,342 Q338,328 345,318" stroke="#3A6B2A" stroke-width="5" fill="none"/>
+        <!-- Magic sparkles from gourds -->
+        <circle cx="140" cy="340" r="3" fill="#F5D060" opacity="0.8"/>
+        <circle cx="200" cy="350" r="2" fill="#F5D060" opacity="0.6"/>
+        <circle cx="155" cy="420" r="2.5" fill="#F5D060" opacity="0.7"/>
+        <circle cx="310" cy="360" r="2.5" fill="#F5D060" opacity="0.7"/>
+        <circle cx="370" cy="370" r="3" fill="#F5D060" opacity="0.8"/>
+        <circle cx="355" cy="440" r="2" fill="#F5D060" opacity="0.6"/>
+        <!-- Small people emerging -->
+        <g transform="translate(130,445)">
+          <circle cx="0" cy="0" r="5" fill="#F0D0A0"/>
+          <rect x="-4" y="5" width="8" height="12" fill="#E8734A" rx="2"/>
+        </g>
+        <g transform="translate(155,450)">
+          <circle cx="0" cy="0" r="5" fill="#F0D0A0"/>
+          <rect x="-4" y="5" width="8" height="12" fill="#3D8A9C" rx="2"/>
+        </g>
+        <g transform="translate(200,448)">
+          <circle cx="0" cy="0" r="5" fill="#F0D0A0"/>
+          <rect x="-4" y="5" width="8" height="12" fill="#D4637A" rx="2"/>
+        </g>
+        <g transform="translate(310,458)">
+          <circle cx="0" cy="0" r="5" fill="#F0D0A0"/>
+          <rect x="-4" y="5" width="8" height="12" fill="#D4A843" rx="2"/>
+        </g>
+        <g transform="translate(360,455)">
+          <circle cx="0" cy="0" r="5" fill="#F0D0A0"/>
+          <rect x="-4" y="5" width="8" height="12" fill="#5A9B6A" rx="2"/>
+        </g>
+        <!-- Ground -->
+        <ellipse cx="250" cy="620" rx="240" ry="50" fill="#2A4A2A" opacity="0.5"/>
+        <!-- Khun Borom figure at top -->
+        <g transform="translate(250,100)">
+          <circle cx="0" cy="0" r="12" fill="#F0D0A0"/>
+          <rect x="-9" y="12" width="18" height="24" fill="#D4A843" rx="3"/>
+          <!-- Crown -->
+          <polygon points="-8,-12 0,-22 8,-12" fill="#D4A843"/>
+          <circle cx="0" cy="-16" r="3" fill="#F5D060"/>
+          <!-- Arms spread -->
+          <line x1="-9" y1="18" x2="-25" y2="8" stroke="#F0D0A0" stroke-width="3" stroke-linecap="round"/>
+          <line x1="9" y1="18" x2="25" y2="8" stroke="#F0D0A0" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <!-- Magical glow around Khun Borom -->
+        <circle cx="250" cy="110" r="50" fill="none" stroke="#F5D060" stroke-width="1" opacity="0.3"/>
+        <circle cx="250" cy="110" r="60" fill="none" stroke="#F5D060" stroke-width="0.5" opacity="0.2"/>
+      </svg>
+    </div>
+    <div class="text-panel">
+      <div class="chapter-label">Chapter Two</div>
+      <h2 class="page-title">The Legend of the Giant Gourds</h2>
+      <div class="page-body">
+        <p>Long, long ago, the Lao people told a magical story about how the world began.</p>
+        <p style="margin-top:12px">A <em>gigantic vine</em> grew so tall it blocked the sun! A brave old couple chopped it down, but sadly they were crushed when it fell.</p>
+        <p style="margin-top:12px">The vine left behind giant gourds, and from inside came strange sounds. When holes were poked in the gourds, out poured <em>all the peoples of the land!</em></p>
+        <p style="margin-top:12px">A great king named <em>Khun Borom</em> <span class="lao-word">(ຂຸນບໍຣົມ)</span> was sent from the heavens to rule over everyone. He had seven sons, and he sent each one to build a new kingdom.</p>
+        <div class="fun-fact"><strong>Did you know?</strong> Khun Borom's eldest son, Khun Lô, founded the first Lao kingdom at Luang Prabang — a city you can still visit today!</div>
+      </div>
+      <div class="page-number">2</div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== PAGE 3: Fa Ngum and Lan Xang ====== -->
+<div class="page" id="page-3">
+  <div class="page-content">
+    <div class="illustration">
+      <svg viewBox="0 0 500 660" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="warmSky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#E8A040"/>
+            <stop offset="40%" stop-color="#F0C878"/>
+            <stop offset="100%" stop-color="#E8F0D0"/>
+          </linearGradient>
+        </defs>
+        <rect width="500" height="660" fill="url(#warmSky)"/>
+        <!-- Mountains behind -->
+        <polygon points="0,350 100,220 200,290 300,190 400,270 500,230 500,400 0,400" fill="#3A6B4A" opacity="0.3"/>
+        <!-- Temple/Palace -->
+        <g transform="translate(250,200)">
+          <!-- Base platform -->
+          <rect x="-120" y="80" width="240" height="20" fill="#C4956A" rx="2"/>
+          <rect x="-100" y="60" width="200" height="24" fill="#D4A56A" rx="2"/>
+          <!-- Main building -->
+          <rect x="-70" y="0" width="140" height="64" fill="#E4C080"/>
+          <rect x="-60" y="5" width="120" height="50" fill="#F0D8A0"/>
+          <!-- Multi-tiered roof -->
+          <polygon points="-90,0 0,-40 90,0" fill="#C0392B"/>
+          <polygon points="-70,-10 0,-42 70,-10" fill="#D04A3B"/>
+          <polygon points="-50,-22 0,-48 50,-22" fill="#C0392B"/>
+          <polygon points="-30,-32 0,-52 30,-32" fill="#D04A3B"/>
+          <!-- Gold spire -->
+          <line x1="0" y1="-52" x2="0" y2="-72" stroke="#D4A843" stroke-width="3"/>
+          <circle cx="0" cy="-74" r="4" fill="#D4A843"/>
+          <!-- Doorway -->
+          <rect x="-12" y="28" width="24" height="32" fill="#6B4C3B" rx="12 12 0 0"/>
+          <!-- Windows -->
+          <rect x="-45" y="20" width="14" height="18" fill="#D4A843" opacity="0.6" rx="7 7 0 0"/>
+          <rect x="31" y="20" width="14" height="18" fill="#D4A843" opacity="0.6" rx="7 7 0 0"/>
+          <!-- Naga stairs -->
+          <path d="M-30,100 Q-40,105 -45,95" stroke="#D4A843" stroke-width="3" fill="none"/>
+          <path d="M30,100 Q40,105 45,95" stroke="#D4A843" stroke-width="3" fill="none"/>
+        </g>
+        <!-- Elephants! The Million Elephants -->
+        <g transform="translate(70,440)">
+          <ellipse cx="20" cy="10" rx="25" ry="18" fill="#808080"/>
+          <ellipse cx="-2" cy="0" rx="12" ry="12" fill="#808080"/>
+          <path d="M-14,2 Q-22,14 -18,28" stroke="#808080" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <circle cx="-8" cy="-2" r="2" fill="#2A2A2A"/>
+          <rect x="4" y="26" width="6" height="14" fill="#707070" rx="2"/>
+          <rect x="28" y="26" width="6" height="14" fill="#707070" rx="2"/>
+          <ellipse cx="42" cy="14" rx="5" ry="3" fill="#707070"/>
+          <!-- Tusks -->
+          <path d="M-12,6 Q-16,14 -12,16" stroke="#F5E8D0" stroke-width="2" fill="none"/>
+        </g>
+        <g transform="translate(180,455)">
+          <ellipse cx="18" cy="8" rx="22" ry="15" fill="#909090"/>
+          <ellipse cx="-1" cy="0" rx="10" ry="10" fill="#909090"/>
+          <path d="M-11,2 Q-18,12 -14,24" stroke="#909090" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <circle cx="-6" cy="-1" r="1.5" fill="#2A2A2A"/>
+          <rect x="4" y="21" width="5" height="12" fill="#808080" rx="2"/>
+          <rect x="24" y="21" width="5" height="12" fill="#808080" rx="2"/>
+        </g>
+        <g transform="translate(320,448)">
+          <ellipse cx="20" cy="10" rx="24" ry="17" fill="#858585"/>
+          <ellipse cx="-1" cy="1" rx="11" ry="11" fill="#858585"/>
+          <path d="M-12,3 Q-20,14 -16,26" stroke="#858585" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <circle cx="-7" cy="-1" r="2" fill="#2A2A2A"/>
+          <rect x="5" y="25" width="5" height="13" fill="#757575" rx="2"/>
+          <rect x="27" y="25" width="5" height="13" fill="#757575" rx="2"/>
+        </g>
+        <!-- Fā Ngum figure in front of temple -->
+        <g transform="translate(250,310)">
+          <circle cx="0" cy="0" r="14" fill="#F0D0A0"/>
+          <!-- Crown -->
+          <polygon points="-10,-14 0,-28 10,-14" fill="#D4A843"/>
+          <circle cx="0" cy="-20" r="4" fill="#F5D060"/>
+          <!-- Royal robe -->
+          <path d="M-14,14 L-18,56 L18,56 L14,14Z" fill="#C0392B"/>
+          <path d="M-10,14 L-14,56 L14,56 L10,14Z" fill="#D4A843"/>
+          <!-- Face -->
+          <circle cx="-4" cy="-2" r="1.5" fill="#3B2F20"/>
+          <circle cx="4" cy="-2" r="1.5" fill="#3B2F20"/>
+          <path d="M-3,4 Q0,7 3,4" stroke="#3B2F20" stroke-width="1" fill="none"/>
+          <!-- Sword -->
+          <line x1="20" y1="20" x2="30" y2="55" stroke="#A0A0A0" stroke-width="3"/>
+          <line x1="17" y1="18" x2="23" y2="22" stroke="#D4A843" stroke-width="3"/>
+        </g>
+        <!-- Ground -->
+        <rect x="0" y="500" width="500" height="160" fill="#7CB868" opacity="0.4"/>
+        <rect x="0" y="510" width="500" height="150" fill="#6AA858" opacity="0.3"/>
+        <!-- Banner text on scroll -->
+        <g transform="translate(250,580)">
+          <rect x="-100" y="-15" width="200" height="30" fill="#F5E8D0" rx="4"/>
+          <text x="0" y="5" text-anchor="middle" font-family="Bree Serif, serif" font-size="14" fill="#3B2F20">Lān Xāng — Land of a Million Elephants</text>
+        </g>
+      </svg>
+    </div>
+    <div class="text-panel">
+      <div class="chapter-label">Chapter Three</div>
+      <h2 class="page-title">Fā Ngum and the Kingdom of a Million Elephants</h2>
+      <div class="page-body">
+        <p>In the year <em>1353</em>, a brave young prince named <em>Fā Ngum</em> <span class="lao-word">(ຟ້າງຸ້ມ)</span> did something amazing.</p>
+        <p style="margin-top:12px">He gathered a mighty army and traveled through the mountains and river valleys, bringing all the scattered Lao villages together under one kingdom.</p>
+        <p style="margin-top:12px">He called it <em>Lān Xāng</em> <span class="lao-word">(ລ້ານຊ້າງ)</span>, which means "Land of a Million Elephants." He built his capital at Luang Prabang and brought the Buddhist religion to help his people live in peace.</p>
+        <div class="fun-fact"><strong>Did you know?</strong> Fā Ngum's son took a census and found he had 300,000 warriors. So he called himself "Lord of 300,000 Tai!"</div>
+      </div>
+      <div class="page-number">3</div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== PAGE 4: The Golden Age ====== -->
+<div class="page" id="page-4">
+  <div class="page-content">
+    <div class="illustration">
+      <svg viewBox="0 0 500 660" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="goldSky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#F5D060"/>
+            <stop offset="30%" stop-color="#F0E8C0"/>
+            <stop offset="100%" stop-color="#E8F4E0"/>
+          </linearGradient>
+        </defs>
+        <rect width="500" height="660" fill="url(#goldSky)"/>
+        <!-- That Luang Stupa - center -->
+        <g transform="translate(250,150)">
+          <!-- Base tiers -->
+          <rect x="-100" y="140" width="200" height="18" fill="#C5922E" rx="2"/>
+          <rect x="-85" y="120" width="170" height="24" fill="#D4A843" rx="2"/>
+          <rect x="-70" y="100" width="140" height="24" fill="#D4A843" rx="2"/>
+          <!-- Cloistered walkway -->
+          <rect x="-60" y="70" width="120" height="34" fill="#E8C060"/>
+          <!-- Small stupas on top -->
+          <ellipse cx="-40" cy="70" rx="8" ry="12" fill="#D4A843"/>
+          <ellipse cx="0" cy="70" rx="8" ry="12" fill="#D4A843"/>
+          <ellipse cx="40" cy="70" rx="8" ry="12" fill="#D4A843"/>
+          <!-- Main stupa body -->
+          <path d="M-30,70 Q-35,30 -20,0 Q0,-50 20,0 Q35,30 30,70Z" fill="#D4A843"/>
+          <path d="M-25,70 Q-30,30 -16,0 Q0,-45 16,0 Q30,30 25,70Z" fill="#E8D060"/>
+          <!-- Spire -->
+          <line x1="0" y1="-50" x2="0" y2="-85" stroke="#D4A843" stroke-width="4"/>
+          <polygon points="-5,-85 0,-95 5,-85" fill="#D4A843"/>
+          <circle cx="0" cy="-98" r="4" fill="#F5D060"/>
+          <!-- Golden glow -->
+          <circle cx="0" cy="20" r="80" fill="#F5D060" opacity="0.08"/>
+        </g>
+        <!-- Monks walking -->
+        <g transform="translate(80,440)">
+          <circle cx="0" cy="0" r="8" fill="#F0D0A0"/>
+          <path d="M-8,8 L-10,40 L10,40 L8,8Z" fill="#E8A040"/>
+          <circle cx="0" cy="-10" r="1" fill="#3B2F20" opacity="0.3"/>
+        </g>
+        <g transform="translate(120,445)">
+          <circle cx="0" cy="0" r="8" fill="#F0D0A0"/>
+          <path d="M-8,8 L-10,40 L10,40 L8,8Z" fill="#E8A040"/>
+        </g>
+        <g transform="translate(160,442)">
+          <circle cx="0" cy="0" r="8" fill="#F0D0A0"/>
+          <path d="M-8,8 L-10,40 L10,40 L8,8Z" fill="#E8A040"/>
+        </g>
+        <!-- Person offering food to monks -->
+        <g transform="translate(210,450)">
+          <circle cx="0" cy="0" r="7" fill="#F0D0A0"/>
+          <rect x="-6" y="7" width="12" height="22" fill="#3D8A9C" rx="2"/>
+          <!-- Rice bowl -->
+          <ellipse cx="12" cy="14" rx="6" ry="4" fill="#F5E8D0"/>
+          <ellipse cx="12" cy="12" rx="6" ry="3" fill="white" opacity="0.6"/>
+        </g>
+        <!-- Decorative lotus pond -->
+        <ellipse cx="380" cy="520" rx="80" ry="30" fill="#3D8A9C" opacity="0.3"/>
+        <ellipse cx="360" cy="510" rx="8" ry="14" fill="#D4637A" opacity="0.7"/>
+        <ellipse cx="380" cy="515" rx="7" ry="12" fill="#E88A9C" opacity="0.6"/>
+        <ellipse cx="400" cy="512" rx="8" ry="14" fill="#D4637A" opacity="0.7"/>
+        <!-- Lotus pads -->
+        <ellipse cx="345" cy="525" rx="12" ry="5" fill="#4A9B5C" opacity="0.5"/>
+        <ellipse cx="410" cy="522" rx="14" ry="5" fill="#4A9B5C" opacity="0.5"/>
+        <!-- Ground -->
+        <rect x="0" y="490" width="500" height="170" fill="#7CB868" opacity="0.3"/>
+        <!-- Scroll text -->
+        <g transform="translate(250,610)">
+          <rect x="-90" y="-15" width="180" height="30" fill="#F5E8D0" rx="4"/>
+          <text x="0" y="5" text-anchor="middle" font-family="Bree Serif, serif" font-size="13" fill="#3B2F20">The Golden Age of King Surinyavongsā</text>
+        </g>
+      </svg>
+    </div>
+    <div class="text-panel">
+      <div class="chapter-label">Chapter Four</div>
+      <h2 class="page-title">The Golden Age</h2>
+      <div class="page-body">
+        <p>For many years, Lān Xāng grew stronger. The capital was moved from Luang Prabang to <em>Viang Chan</em> (the city we now call Vientiane) in 1560.</p>
+        <p style="margin-top:12px">The greatest time of all was during King <em>Surinyavongsā's</em> rule (1638–1695). This was the Golden Age! The kingdom was peaceful, trade flourished, and beautiful temples were built.</p>
+        <p style="margin-top:12px">In 1641, the very first European visitors arrived and were amazed by the magnificent golden temples and the kindness of the Lao people.</p>
+        <div class="fun-fact"><strong>Did you know?</strong> That Luang, a golden stupa in Vientiane, is the most sacred monument in all of Laos and appears on the national seal!</div>
+      </div>
+      <div class="page-number">4</div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== PAGE 5: Three Kingdoms ====== -->
+<div class="page" id="page-5">
+  <div class="page-content">
+    <div class="illustration">
+      <svg viewBox="0 0 500 660" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="stormSky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#5A6A7A"/>
+            <stop offset="50%" stop-color="#8A9AAA"/>
+            <stop offset="100%" stop-color="#A0B0B8"/>
+          </linearGradient>
+        </defs>
+        <rect width="500" height="660" fill="url(#stormSky)"/>
+        <!-- Dark clouds -->
+        <ellipse cx="120" cy="70" rx="80" ry="30" fill="#6A7A8A" opacity="0.7"/>
+        <ellipse cx="350" cy="50" rx="90" ry="35" fill="#5A6A7A" opacity="0.6"/>
+        <ellipse cx="250" cy="90" rx="70" ry="25" fill="#6A7A8A" opacity="0.5"/>
+        <!-- Map-like illustration of three kingdoms -->
+        <!-- Luang Prabang - North -->
+        <g transform="translate(250,180)">
+          <path d="M-40,0 Q-60,-30 -30,-50 Q0,-65 30,-50 Q60,-30 40,0 Q30,20 0,25 Q-30,20 -40,0Z" fill="#5A9B6A" opacity="0.7" stroke="#3A6B4A" stroke-width="2"/>
+          <circle cx="0" cy="-20" r="6" fill="#D4A843"/>
+          <text x="0" y="45" text-anchor="middle" font-family="Bree Serif, serif" font-size="13" fill="#F5E8D0">Luang Prabang</text>
+          <!-- Small crown -->
+          <polygon points="-4,-30 0,-38 4,-30" fill="#D4A843" opacity="0.8"/>
+        </g>
+        <!-- Viang Chan - Center -->
+        <g transform="translate(180,340)">
+          <path d="M-50,0 Q-65,-35 -30,-55 Q0,-70 35,-55 Q65,-30 50,5 Q35,25 0,30 Q-35,25 -50,0Z" fill="#5A9B6A" opacity="0.7" stroke="#3A6B4A" stroke-width="2"/>
+          <circle cx="0" cy="-18" r="6" fill="#D4A843"/>
+          <text x="0" y="48" text-anchor="middle" font-family="Bree Serif, serif" font-size="13" fill="#F5E8D0">Viang Chan</text>
+          <polygon points="-4,-28 0,-36 4,-28" fill="#D4A843" opacity="0.8"/>
+        </g>
+        <!-- Champasak - South -->
+        <g transform="translate(300,490)">
+          <path d="M-45,0 Q-55,-30 -25,-48 Q0,-58 30,-45 Q55,-28 45,0 Q30,20 0,25 Q-30,20 -45,0Z" fill="#5A9B6A" opacity="0.7" stroke="#3A6B4A" stroke-width="2"/>
+          <circle cx="0" cy="-16" r="6" fill="#D4A843"/>
+          <text x="0" y="42" text-anchor="middle" font-family="Bree Serif, serif" font-size="13" fill="#F5E8D0">Champasak</text>
+          <polygon points="-4,-26 0,-34 4,-26" fill="#D4A843" opacity="0.8"/>
+        </g>
+        <!-- Dividing cracks / lightning bolts -->
+        <path d="M210,230 L230,260 L200,290 L220,310" stroke="#E8A040" stroke-width="3" fill="none" opacity="0.6" stroke-dasharray="6,4"/>
+        <path d="M280,300 L310,340 L270,380 L310,440 L280,460" stroke="#E8A040" stroke-width="3" fill="none" opacity="0.6" stroke-dasharray="6,4"/>
+        <!-- Mekong river running through -->
+        <path d="M140,100 Q120,200 130,300 Q140,400 120,500 Q110,580 130,660" stroke="#3D8A9C" stroke-width="12" fill="none" opacity="0.4" stroke-linecap="round"/>
+        <!-- Broken crown at top -->
+        <g transform="translate(250,80)">
+          <polygon points="-20,0 -10,-20 0,-8 10,-20 20,0" fill="#D4A843" opacity="0.6"/>
+          <line x1="-2" y1="-8" x2="3" y2="2" stroke="#5A6A7A" stroke-width="2"/>
+        </g>
+        <text x="250" y="130" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="16" fill="#F5E8D0" opacity="0.8">One kingdom becomes three…</text>
+      </svg>
+    </div>
+    <div class="text-panel">
+      <div class="chapter-label">Chapter Five</div>
+      <h2 class="page-title">The Kingdom Breaks Apart</h2>
+      <div class="page-body">
+        <p>Sadly, after the Golden Age ended, the royal family began to argue about who should be king.</p>
+        <p style="margin-top:12px">In <em>1707</em>, the mighty Lān Xāng split into <em>three smaller kingdoms</em>: Luang Prabang in the north, Viang Chan in the middle, and Champasak in the south.</p>
+        <p style="margin-top:12px">Divided and weakened, all three kingdoms were soon taken over by the powerful Kingdom of <em>Siam</em> (now called Thailand). A brave king named <em>Chau Ānuvong</em> tried to win back independence in 1826, but Siam destroyed Viang Chan in revenge.</p>
+        <div class="fun-fact"><strong>Did you know?</strong> Chau Ānuvong is considered a hero of Laos. A large statue of him now stands in Vientiane, looking across the Mekong toward Thailand.</div>
+      </div>
+      <div class="page-number">5</div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== PAGE 6: The French Arrive ====== -->
+<div class="page" id="page-6">
+  <div class="page-content">
+    <div class="illustration">
+      <svg viewBox="0 0 500 660" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="colonialSky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#A0C0D0"/>
+            <stop offset="100%" stop-color="#D0E0D0"/>
+          </linearGradient>
+        </defs>
+        <rect width="500" height="660" fill="url(#colonialSky)"/>
+        <!-- Mekong river -->
+        <path d="M0,380 Q150,360 250,390 Q350,420 500,380 V660 H0Z" fill="#3D8A9C" opacity="0.4"/>
+        <path d="M0,400 Q150,380 250,410 Q350,440 500,400 V660 H0Z" fill="#3D8A9C" opacity="0.3"/>
+        <!-- French steamboat -->
+        <g transform="translate(250,420)">
+          <!-- Hull -->
+          <path d="M-80,0 L-70,-25 L70,-25 L80,0 Q60,15 0,15 Q-60,15 -80,0Z" fill="#6B4C3B"/>
+          <path d="M-70,-25 L70,-25 L65,-20 L-65,-20Z" fill="#8B6F47"/>
+          <!-- Cabin -->
+          <rect x="-30" y="-50" width="60" height="26" fill="#C4956A" rx="2"/>
+          <rect x="-25" y="-47" width="10" height="10" fill="#87CEEB" rx="1"/>
+          <rect x="-8" y="-47" width="10" height="10" fill="#87CEEB" rx="1"/>
+          <rect x="10" y="-47" width="10" height="10" fill="#87CEEB" rx="1"/>
+          <!-- Smokestack -->
+          <rect x="30" y="-70" width="12" height="30" fill="#4A3B2A"/>
+          <ellipse cx="38" cy="-75" rx="12" ry="6" fill="#888" opacity="0.5"/>
+          <ellipse cx="42" cy="-85" rx="10" ry="5" fill="#888" opacity="0.3"/>
+          <!-- French flag -->
+          <line x1="-40" y1="-65" x2="-40" y2="-50" stroke="#4A3B2A" stroke-width="1.5"/>
+          <rect x="-40" y="-65" width="5" height="10" fill="#2A4A8A"/>
+          <rect x="-35" y="-65" width="5" height="10" fill="white"/>
+          <rect x="-30" y="-65" width="5" height="10" fill="#C0392B"/>
+          <!-- Water ripples -->
+          <path d="M-100,18 Q-70,12 -40,18 Q-10,24 20,18 Q50,12 80,18 Q110,24 140,18" stroke="#5AAABB" stroke-width="1.5" fill="none" opacity="0.4"/>
+        </g>
+        <!-- Luang Prabang town on riverbank -->
+        <g transform="translate(120,280)">
+          <!-- Temple -->
+          <rect x="0" y="20" width="50" height="30" fill="#E4C080"/>
+          <polygon points="-5,20 25,-5 55,20" fill="#C0392B"/>
+          <line x1="25" y1="-5" x2="25" y2="-18" stroke="#D4A843" stroke-width="2"/>
+          <circle cx="25" cy="-20" r="3" fill="#D4A843"/>
+        </g>
+        <g transform="translate(280,260)">
+          <!-- Another temple -->
+          <rect x="0" y="20" width="40" height="25" fill="#E4C080"/>
+          <polygon points="-3,20 20,-2 43,20" fill="#C0392B"/>
+        </g>
+        <!-- Palm trees -->
+        <g transform="translate(60,250)">
+          <rect x="0" y="0" width="5" height="50" fill="#6B4C3B"/>
+          <ellipse cx="2" cy="-8" rx="20" ry="10" fill="#3A8B5C" transform="rotate(-20 2 -8)"/>
+          <ellipse cx="2" cy="-5" rx="22" ry="10" fill="#4A9B5C" transform="rotate(15 2 -5)"/>
+        </g>
+        <g transform="translate(420,260)">
+          <rect x="0" y="0" width="4" height="45" fill="#6B4C3B"/>
+          <ellipse cx="2" cy="-6" rx="18" ry="9" fill="#3A8B5C" transform="rotate(-25 2 -6)"/>
+          <ellipse cx="2" cy="-4" rx="20" ry="9" fill="#4A9B5C" transform="rotate(20 2 -4)"/>
+        </g>
+        <!-- Auguste Pavie figure on boat -->
+        <g transform="translate(230,380)">
+          <circle cx="0" cy="0" r="8" fill="#F0D0A0"/>
+          <rect x="-6" y="8" width="12" height="18" fill="#2A4A8A"/>
+          <!-- Hat -->
+          <ellipse cx="0" cy="-8" rx="10" ry="3" fill="#F5E8D0"/>
+          <rect x="-6" y="-14" width="12" height="7" fill="#F5E8D0" rx="3"/>
+          <!-- Notebook -->
+          <rect x="8" y="12" width="8" height="10" fill="#F5E8D0" rx="1"/>
+        </g>
+        <!-- Green riverbank -->
+        <rect x="0" y="310" width="500" height="60" fill="#6AA858" opacity="0.5"/>
+        <!-- Year label -->
+        <g transform="translate(250,610)">
+          <rect x="-60" y="-14" width="120" height="28" fill="#F5E8D0" rx="4"/>
+          <text x="0" y="5" text-anchor="middle" font-family="Bree Serif, serif" font-size="14" fill="#3B2F20">1893 — France Takes Laos</text>
+        </g>
+      </svg>
+    </div>
+    <div class="text-panel">
+      <div class="chapter-label">Chapter Six</div>
+      <h2 class="page-title">The French Come to Laos</h2>
+      <div class="page-body">
+        <p>In the 1800s, French explorers came sailing up the Mekong River looking for new trade routes. A determined Frenchman named <em>Auguste Pavie</em> traveled all across Laos.</p>
+        <p style="margin-top:12px">In <em>1893</em>, France took control of all the Lao lands east of the Mekong. For fifty years, Laos became a French colony, part of what they called "French Indochina."</p>
+        <p style="margin-top:12px">The French built roads and schools, but they saw Laos mainly as a quiet, sleepy backwater. Still, Lao people never forgot who they were or their dream of being free again.</p>
+        <div class="fun-fact"><strong>Did you know?</strong> When bandits attacked Luang Prabang in 1887, Pavie helped rescue the elderly Lao king from his burning palace. This earned France the king's trust.</div>
+      </div>
+      <div class="page-number">6</div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== PAGE 7: Independence ====== -->
+<div class="page" id="page-7">
+  <div class="page-content">
+    <div class="illustration">
+      <svg viewBox="0 0 500 660" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="hopeSky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#F5A040"/>
+            <stop offset="30%" stop-color="#F5D080"/>
+            <stop offset="100%" stop-color="#87CEEB"/>
+          </linearGradient>
+        </defs>
+        <rect width="500" height="660" fill="url(#hopeSky)"/>
+        <!-- Sun rising -->
+        <circle cx="250" cy="200" r="70" fill="#F5D060" opacity="0.3"/>
+        <circle cx="250" cy="200" r="50" fill="#F5D060" opacity="0.5"/>
+        <circle cx="250" cy="200" r="35" fill="#FFE87C" opacity="0.8"/>
+        <!-- Sun rays -->
+        <line x1="250" y1="130" x2="250" y2="90" stroke="#F5D060" stroke-width="3" opacity="0.4"/>
+        <line x1="300" y1="155" x2="330" y2="125" stroke="#F5D060" stroke-width="3" opacity="0.4"/>
+        <line x1="200" y1="155" x2="170" y2="125" stroke="#F5D060" stroke-width="3" opacity="0.4"/>
+        <line x1="320" y1="200" x2="355" y2="200" stroke="#F5D060" stroke-width="3" opacity="0.4"/>
+        <line x1="180" y1="200" x2="145" y2="200" stroke="#F5D060" stroke-width="3" opacity="0.4"/>
+        <!-- Lao flag -->
+        <g transform="translate(250,360)">
+          <!-- Flagpole -->
+          <line x1="-100" y1="50" x2="-100" y2="-80" stroke="#6B4C3B" stroke-width="4"/>
+          <circle cx="-100" cy="-82" r="4" fill="#D4A843"/>
+          <!-- Flag waving -->
+          <path d="M-98,-75 Q-30,-80 20,-70 Q70,-60 80,-68 L80,-28 Q70,-20 20,-30 Q-30,-40 -98,-35Z" fill="#C0392B"/>
+          <path d="M-98,-55 Q-30,-60 20,-50 Q70,-40 80,-48 L80,-48 Q70,-40 20,-50 Q-30,-60 -98,-55Z" fill="#003380" stroke="white" stroke-width="1"/>
+          <ellipse cx="-10" cy="-53" rx="10" ry="8" fill="white" transform="rotate(-3 -10 -53)"/>
+        </g>
+        <!-- Crowd of people celebrating -->
+        <g transform="translate(100,450)">
+          <circle cx="0" cy="0" r="7" fill="#F0D0A0"/>
+          <rect x="-6" y="7" width="12" height="18" fill="#E8734A" rx="2"/>
+          <line x1="7" y1="10" x2="16" y2="0" stroke="#F0D0A0" stroke-width="2.5" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(140,455)">
+          <circle cx="0" cy="0" r="7" fill="#F0D0A0"/>
+          <rect x="-6" y="7" width="12" height="18" fill="#3D8A9C" rx="2"/>
+          <line x1="7" y1="10" x2="18" y2="2" stroke="#F0D0A0" stroke-width="2.5" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(180,448)">
+          <circle cx="0" cy="0" r="7" fill="#F0D0A0"/>
+          <rect x="-6" y="7" width="12" height="18" fill="#D4637A" rx="2"/>
+          <line x1="-7" y1="10" x2="-18" y2="2" stroke="#F0D0A0" stroke-width="2.5" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(220,460)">
+          <circle cx="0" cy="0" r="6" fill="#F0D0A0"/>
+          <rect x="-5" y="6" width="10" height="16" fill="#5A9B6A" rx="2"/>
+        </g>
+        <g transform="translate(260,452)">
+          <circle cx="0" cy="0" r="7" fill="#F0D0A0"/>
+          <rect x="-6" y="7" width="12" height="18" fill="#D4A843" rx="2"/>
+          <line x1="7" y1="10" x2="18" y2="0" stroke="#F0D0A0" stroke-width="2.5" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(310,458)">
+          <circle cx="0" cy="0" r="6" fill="#F0D0A0"/>
+          <rect x="-5" y="6" width="10" height="16" fill="#C0392B" rx="2"/>
+        </g>
+        <g transform="translate(350,450)">
+          <circle cx="0" cy="0" r="7" fill="#F0D0A0"/>
+          <rect x="-6" y="7" width="12" height="18" fill="#2A4A8A" rx="2"/>
+          <line x1="-7" y1="10" x2="-16" y2="0" stroke="#F0D0A0" stroke-width="2.5" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(395,455)">
+          <circle cx="0" cy="0" r="6" fill="#F0D0A0"/>
+          <rect x="-5" y="6" width="10" height="16" fill="#E8A040" rx="2"/>
+        </g>
+        <!-- Ground -->
+        <rect x="0" y="490" width="500" height="170" fill="#7CB868" opacity="0.3"/>
+        <!-- Text -->
+        <text x="250" y="310" text-anchor="middle" font-family="Bree Serif, serif" font-size="22" fill="#3B2F20" opacity="0.8">ເອກະລາດ!</text>
+        <text x="250" y="335" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="16" fill="#3B2F20" opacity="0.6">Independence!</text>
+        <!-- Fireworks -->
+        <circle cx="380" cy="120" r="3" fill="#E8734A" opacity="0.7"/>
+        <line x1="380" y1="120" x2="390" y2="110" stroke="#E8734A" stroke-width="1.5" opacity="0.5"/>
+        <line x1="380" y1="120" x2="370" y2="108" stroke="#E8734A" stroke-width="1.5" opacity="0.5"/>
+        <line x1="380" y1="120" x2="395" y2="122" stroke="#E8734A" stroke-width="1.5" opacity="0.5"/>
+        <line x1="380" y1="120" x2="375" y2="132" stroke="#E8734A" stroke-width="1.5" opacity="0.5"/>
+        <circle cx="130" cy="100" r="3" fill="#D4637A" opacity="0.7"/>
+        <line x1="130" y1="100" x2="140" y2="90" stroke="#D4637A" stroke-width="1.5" opacity="0.5"/>
+        <line x1="130" y1="100" x2="118" y2="92" stroke="#D4637A" stroke-width="1.5" opacity="0.5"/>
+        <line x1="130" y1="100" x2="135" y2="112" stroke="#D4637A" stroke-width="1.5" opacity="0.5"/>
+        <line x1="130" y1="100" x2="120" y2="105" stroke="#D4637A" stroke-width="1.5" opacity="0.5"/>
+      </svg>
+    </div>
+    <div class="text-panel">
+      <div class="chapter-label">Chapter Seven</div>
+      <h2 class="page-title">The Long Road to Freedom</h2>
+      <div class="page-body">
+        <p>When World War II ended in 1945, a brave prince named <em>Phetxarāt</em> declared that Laos was one country again — united and free! A group called the <em>Lao Issara</em> (Free Lao) fought for independence.</p>
+        <p style="margin-top:12px">But the road to true freedom was long and hard. For decades, Laos was caught between bigger countries pulling it in different directions.</p>
+        <p style="margin-top:12px">Finally, on <em>December 2, 1975</em>, the Lao People's Democratic Republic was established. After centuries of kingdoms, colonial rule, and conflict, Laos was at last united and independent.</p>
+        <div class="fun-fact"><strong>Did you know?</strong> Prince Souphanouvong walked for months through jungles and mountains to join the independence movement. He's known as the "Red Prince."</div>
+      </div>
+      <div class="page-number">7</div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== PAGE 8: Laos Today ====== -->
+<div class="page" id="page-8">
+  <div class="page-content">
+    <div class="illustration">
+      <svg viewBox="0 0 500 660" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="todaySky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#87CEEB"/>
+            <stop offset="50%" stop-color="#B0D8F0"/>
+            <stop offset="100%" stop-color="#D8ECD0"/>
+          </linearGradient>
+        </defs>
+        <rect width="500" height="660" fill="url(#todaySky)"/>
+        <!-- Happy clouds -->
+        <ellipse cx="100" cy="60" rx="55" ry="20" fill="white" opacity="0.8"/>
+        <ellipse cx="130" cy="55" rx="35" ry="16" fill="white" opacity="0.9"/>
+        <ellipse cx="400" cy="80" rx="50" ry="18" fill="white" opacity="0.7"/>
+        <!-- Luang Prabang scene -->
+        <!-- That Luang golden stupa -->
+        <g transform="translate(130,220)">
+          <rect x="-25" y="40" width="50" height="10" fill="#C5922E" rx="1"/>
+          <rect x="-20" y="25" width="40" height="18" fill="#D4A843" rx="1"/>
+          <path d="M-12,25 Q-15,5 -8,-10 Q0,-25 8,-10 Q15,5 12,25Z" fill="#D4A843"/>
+          <path d="M-9,25 Q-12,5 -6,-10 Q0,-22 6,-10 Q12,5 9,25Z" fill="#E8D060"/>
+          <line x1="0" y1="-25" x2="0" y2="-40" stroke="#D4A843" stroke-width="2"/>
+          <circle cx="0" cy="-42" r="3" fill="#F5D060"/>
+        </g>
+        <!-- Modern buildings -->
+        <g transform="translate(350,230)">
+          <rect x="-20" y="0" width="40" height="50" fill="#C4C4D0" rx="2"/>
+          <rect x="-16" y="5" width="8" height="8" fill="#87CEEB" rx="1"/>
+          <rect x="-2" y="5" width="8" height="8" fill="#87CEEB" rx="1"/>
+          <rect x="10" y="5" width="8" height="8" fill="#87CEEB" rx="1"/>
+          <rect x="-16" y="18" width="8" height="8" fill="#87CEEB" rx="1"/>
+          <rect x="-2" y="18" width="8" height="8" fill="#87CEEB" rx="1"/>
+          <rect x="10" y="18" width="8" height="8" fill="#87CEEB" rx="1"/>
+          <rect x="-16" y="31" width="8" height="8" fill="#87CEEB" rx="1"/>
+          <rect x="-2" y="31" width="8" height="8" fill="#87CEEB" rx="1"/>
+          <rect x="10" y="31" width="8" height="8" fill="#87CEEB" rx="1"/>
+        </g>
+        <!-- School scene -->
+        <g transform="translate(250,340)">
+          <rect x="-50" y="0" width="100" height="40" fill="#F5E8D0" rx="3"/>
+          <polygon points="-55,0 0,-20 55,0" fill="#C0392B"/>
+          <rect x="-8" y="15" width="16" height="25" fill="#6B4C3B" rx="2"/>
+          <rect x="-40" y="10" width="14" height="12" fill="#87CEEB" rx="1"/>
+          <rect x="26" y="10" width="14" height="12" fill="#87CEEB" rx="1"/>
+          <!-- Flag on school -->
+          <line x1="0" y1="-20" x2="0" y2="-35" stroke="#6B4C3B" stroke-width="1.5"/>
+          <rect x="0" y="-35" width="12" height="8" fill="#C0392B" rx="1"/>
+        </g>
+        <!-- Children going to school -->
+        <g transform="translate(160,400)">
+          <circle cx="0" cy="0" r="6" fill="#F0D0A0"/>
+          <rect x="-5" y="6" width="10" height="14" fill="#3D8A9C" rx="2"/>
+          <rect x="-8" y="4" width="4" height="8" fill="#D4A843" rx="1"/>
+        </g>
+        <g transform="translate(185,405)">
+          <circle cx="0" cy="0" r="6" fill="#F0D0A0"/>
+          <rect x="-5" y="6" width="10" height="14" fill="#D4637A" rx="2"/>
+          <rect x="4" y="4" width="4" height="8" fill="#E8734A" rx="1"/>
+        </g>
+        <g transform="translate(320,405)">
+          <circle cx="0" cy="0" r="6" fill="#F0D0A0"/>
+          <rect x="-5" y="6" width="10" height="14" fill="#5A9B6A" rx="2"/>
+          <rect x="-8" y="4" width="4" height="8" fill="#D4A843" rx="1"/>
+        </g>
+        <!-- Sticky rice and food -->
+        <g transform="translate(80,500)">
+          <!-- Bamboo sticky rice basket -->
+          <path d="M-12,0 Q-15,-18 0,-22 Q15,-18 12,0Z" fill="#C4956A"/>
+          <ellipse cx="0" cy="0" rx="12" ry="5" fill="#D4A56A"/>
+          <ellipse cx="0" cy="-4" rx="8" ry="3" fill="white" opacity="0.4"/>
+        </g>
+        <!-- Lotus flowers -->
+        <g transform="translate(420,480)">
+          <ellipse cx="0" cy="20" rx="30" ry="8" fill="#3D8A9C" opacity="0.3"/>
+          <ellipse cx="-5" cy="5" rx="5" ry="12" fill="#D4637A" opacity="0.7" transform="rotate(-15 -5 5)"/>
+          <ellipse cx="5" cy="5" rx="5" ry="12" fill="#D4637A" opacity="0.7" transform="rotate(15 5 5)"/>
+          <ellipse cx="0" cy="5" rx="4" ry="11" fill="#E88A9C" opacity="0.8"/>
+          <circle cx="0" cy="-3" r="3" fill="#F5D060" opacity="0.7"/>
+          <ellipse cx="-12" cy="18" rx="10" ry="4" fill="#4A9B5C" opacity="0.5"/>
+          <ellipse cx="14" cy="17" rx="10" ry="4" fill="#4A9B5C" opacity="0.5"/>
+        </g>
+        <!-- Green rice fields -->
+        <rect x="0" y="440" width="500" height="220" fill="#7CB868" opacity="0.3"/>
+        <path d="M0,470 Q125,460 250,475 Q375,490 500,465" stroke="#6AA858" stroke-width="1.5" fill="none" opacity="0.4"/>
+        <path d="M0,500 Q125,490 250,505 Q375,520 500,495" stroke="#6AA858" stroke-width="1.5" fill="none" opacity="0.4"/>
+        <!-- Rainbow (subtle) -->
+        <path d="M60,180 Q250,50 440,180" stroke="#E8734A" stroke-width="4" fill="none" opacity="0.15"/>
+        <path d="M65,185 Q250,58 435,185" stroke="#F5D060" stroke-width="4" fill="none" opacity="0.15"/>
+        <path d="M70,190 Q250,66 430,190" stroke="#5A9B6A" stroke-width="4" fill="none" opacity="0.15"/>
+        <!-- Tuk-tuk -->
+        <g transform="translate(380,415)">
+          <rect x="0" y="0" width="22" height="14" fill="#E8734A" rx="3"/>
+          <rect x="-8" y="2" width="10" height="10" fill="#D4A843" rx="2"/>
+          <circle cx="2" cy="16" r="4" fill="#3B2F20"/>
+          <circle cx="18" cy="16" r="4" fill="#3B2F20"/>
+          <circle cx="2" cy="16" r="2" fill="#888"/>
+          <circle cx="18" cy="16" r="2" fill="#888"/>
+        </g>
+      </svg>
+    </div>
+    <div class="text-panel">
+      <div class="chapter-label">Chapter Eight</div>
+      <h2 class="page-title">Laos Today — A Land of Smiles</h2>
+      <div class="page-body">
+        <p>Today, Laos is a peaceful country where <em>many different peoples</em> — the Lao Lum in the valleys, the Lao Theung on the hillsides, and the Lao Sung in the mountains — live side by side.</p>
+        <p style="margin-top:12px">Orange-robed monks still walk through towns collecting morning alms. Children go to school, families share <em>sticky rice</em> <span class="lao-word">(ເຂົ້າໜຽວ)</span> at every meal, and the beautiful Mekong still flows on and on.</p>
+        <p style="margin-top:12px">The Lao people are building their future while cherishing the rich history of Lān Xāng — the Land of a Million Elephants.</p>
+        <div class="fun-fact"><strong>Did you know?</strong> Laos is home to over 49 different ethnic groups, each with their own languages, traditions, and colorful clothing!</div>
+      </div>
+      <div class="page-number">8</div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== ENDING ====== -->
+<div class="page" id="page-9">
+  <div class="ending-page">
+    <svg width="80" height="70" viewBox="0 0 120 100" style="margin-bottom:20px">
+      <ellipse cx="60" cy="55" rx="14" ry="38" fill="#D4637A" opacity="0.5" transform="rotate(-30 60 55)"/>
+      <ellipse cx="60" cy="55" rx="14" ry="38" fill="#D4637A" opacity="0.5" transform="rotate(30 60 55)"/>
+      <ellipse cx="60" cy="55" rx="14" ry="38" fill="#D4637A" opacity="0.6" transform="rotate(-15 60 55)"/>
+      <ellipse cx="60" cy="55" rx="14" ry="38" fill="#D4637A" opacity="0.6" transform="rotate(15 60 55)"/>
+      <ellipse cx="60" cy="55" rx="12" ry="35" fill="#E88A9C" opacity="0.8"/>
+      <circle cx="60" cy="42" r="6" fill="#D4A843"/>
+      <circle cx="60" cy="42" r="3" fill="#F5E8D0"/>
+    </svg>
+    <h2>ຈົບແລ້ວ — The End</h2>
+    <p>From the legends of Khun Borom to the modern nation of today, the people of Laos have shown incredible courage, kindness, and resilience through thousands of years of history.</p>
+    <p style="font-style:italic; color:var(--gold)">ສະບາຍດີ — Sabaidii! 🙏</p>
+    <p style="font-size:0.85rem; opacity:0.5; margin-top:20px">Inspired by <em>A History of Laos</em> by Martin Stuart-Fox (1997).<br>Adapted for young readers.</p>
+    <br>
+    <button class="start-btn" onclick="goToPage(0)" style="font-size:1rem; padding:12px 30px;">Back to Cover ✦</button>
+  </div>
+</div>
+
+</div><!-- /book -->
+
+<!-- Navigation -->
+<div class="nav-bar hidden" id="navBar">
+  <button class="nav-btn" id="prevBtn" onclick="prevPage()">← Back</button>
+  <div class="nav-dots" id="navDots"></div>
+  <button class="nav-btn" id="nextBtn" onclick="nextPage()">Next →</button>
+</div>
+</div><!-- /book-wrapper -->
+
+<script>
+const totalPages = 10; // 0=cover, 1-8=content, 9=ending
+let currentPage = 0;
+
+function goToPage(n) {
+  if (n < 0 || n >= totalPages) return;
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const page = document.getElementById('page-' + n);
+  if (page) {
+    page.classList.add('active');
+    // Re-trigger text animations
+    const tp = page.querySelector('.text-panel');
+    if (tp) {
+      tp.querySelectorAll('.chapter-label,.page-title,.page-body,.fun-fact').forEach(el => {
+        el.style.animation = 'none';
+        el.offsetHeight;
+        el.style.animation = '';
+      });
+    }
+  }
+  currentPage = n;
+  updateNav();
+}
+
+function nextPage() { goToPage(currentPage + 1); }
+function prevPage() { goToPage(currentPage - 1); }
+
+function updateNav() {
+  const nav = document.getElementById('navBar');
+  nav.classList.toggle('hidden', currentPage === 0);
+  document.getElementById('prevBtn').disabled = currentPage <= 0;
+  document.getElementById('nextBtn').disabled = currentPage >= totalPages - 1;
+  document.querySelectorAll('.nav-dot').forEach((d, i) => {
+    d.classList.toggle('active', i === currentPage - 1);
+  });
+}
+
+// Build dots
+const dotsContainer = document.getElementById('navDots');
+for (let i = 1; i < totalPages; i++) {
+  const dot = document.createElement('button');
+  dot.className = 'nav-dot';
+  dot.onclick = () => goToPage(i);
+  dotsContainer.appendChild(dot);
+}
+
+// Keyboard navigation
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === ' ') nextPage();
+  if (e.key === 'ArrowLeft') prevPage();
+});
+
+// Touch swipe
+let touchStartX = 0;
+document.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; });
+document.addEventListener('touchend', e => {
+  const diff = touchStartX - e.changedTouches[0].clientX;
+  if (Math.abs(diff) > 50) {
+    if (diff > 0) nextPage();
+    else prevPage();
+  }
+});
+
+updateNav();
+</script>
+</body>
+</html>
